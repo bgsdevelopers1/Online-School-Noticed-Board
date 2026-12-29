@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: online-school-noticed-board
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: CLOUDFLARE_ACCOUNT_ID
+        value: 0dbcbea290a6e9dcba8f629175c05f58
+      - key: CLOUDFLARE_D1_DATABASE_ID
+        value: 8dbe2e48-6d22-4b99-8c8c-e924c2d8ccf3
+      - key: CLOUDFLARE_D1_DATABASE_NAME
+        value: Online-School-Noticed-Board
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false

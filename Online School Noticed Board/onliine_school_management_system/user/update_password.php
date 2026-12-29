@@ -1,0 +1,62 @@
+<?php
+if (isset($_POST['save'])) {
+    $op = $_POST['op'] ?? '';
+    $np = $_POST['np'] ?? '';
+    $cp = $_POST['cp'] ?? '';
+
+    if ($np === '' || $cp === '' || $op === '') {
+        $err = "<font color='red'>fill all the fileds first</font>";
+    } else {
+        $opHash = md5($op);
+        $row = d1_fetch_one('SELECT id FROM user WHERE email = ? AND pass = ?', [$user, $opHash]);
+        if ($row !== null) {
+            if ($np === $cp) {
+                $npHash = md5($np);
+                d1_execute('UPDATE user SET pass = ? WHERE email = ?', [$npHash, $user]);
+                $err = "<font color='blue'>Password updated </font>";
+            } else {
+                $err = "<font color='red'>New  password not matched with Confirm Password </font>";
+            }
+        } else {
+            $err = "<font color='red'>Wrong Old Password </font>";
+        }
+    }
+}
+?>
+<h2><B>UPDATE PASSWORD</B></h2>
+<form method="post">
+
+	<div class="row">
+		<div class="col-sm-4"></div>
+		<div class="col-sm-4"><?php echo @$err;?></div>
+	</div>
+
+
+
+	<div class="row">
+		<div class="col-sm-4">Old Password</div>
+		<div class="col-sm-5">
+		<input type="password" name="op" class="form-control"/></div>
+	</div>
+
+	<div class="row">
+		<div class="col-sm-4">New Password</div>
+		<div class="col-sm-5">
+		<input type="password" name="np" class="form-control"/></div>
+	</div>
+
+	<div class="row">
+		<div class="col-sm-4">Confirm Password</div>
+		<div class="col-sm-5">
+		<input type="password" name="cp" class="form-control"/></div>
+	</div>
+	<div class="row" style="margin-top:10px">
+		<div class="col-sm-2"></div>
+		<div class="col-sm-8">
+
+
+		<input type="submit" value="Update Password" name="save" class="btn btn-success"/>
+		<input type="reset" class="btn btn-success"/>
+		</div>
+	</div>
+</form>
