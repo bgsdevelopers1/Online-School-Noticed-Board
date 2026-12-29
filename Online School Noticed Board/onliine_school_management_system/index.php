@@ -5,10 +5,23 @@ session_start();
  ?>
 <html>
 	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Online Notice Board</title>
 		<link rel="stylesheet" href="css/bootstrap.css"/>
 		<script src="js/jquery_library.js"></script>
-<script src="js/bootstrap.min.js"></script>
+		<script src="js/bootstrap.min.js"></script>
+		<style>
+			body { padding-top: 52px; }
+			.carousel-inner > .item > img {
+				width: 100%;
+				max-height: 320px;
+				object-fit: contain;
+				background: #f5f5f5;
+			}
+			.navbar-bottom { color: #ccc; margin-top: 40px; margin-bottom: 0; border-radius: 0; }
+			.navbar-bottom .navbar-text { color: #ccc; }
+		</style>
 	</head>
 	<body>
 			<nav class="navbar navbar-default navbar-fixed-top" style="background:#000">
@@ -30,6 +43,7 @@ session_start();
 <ul class="nav navbar-nav navbar-right">
       <li><a href="index.php?option=New_user"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
       <li><a href="index.php?option=login"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+      <li><a href="admin/login.php"><span class="glyphicon glyphicon-lock"></span> Admin</a></li>
     </ul>
 
 
@@ -49,19 +63,12 @@ session_start();
   <!-- Wrapper for slides -->
   <div class="carousel-inner" role="listbox">
     <div class="item active">
-      <img src="images/notice.jpg" alt="...">
-      <div class="carousel-caption">
-        ...
-      </div>
+      <img src="images/notice.jpg" alt="Notice Board">
     </div>
 
 	 <div class="item">
-      <img src="images/notice2.jpg" alt="...">
-      <div class="carousel-caption">
-        ...
-      </div>
+      <img src="images/notice2.jpg" alt="School Notice Board">
     </div>
-    ...
   </div>
 
   <!-- Controls -->
@@ -144,13 +151,7 @@ session_start();
 			<nav class="navbar navbar-default navbar-bottom" style="background:black">
   <div class="container">
 
-  <ul class="nav navbar-nav navbar-left">
-    <li>&copy; 2020 ONBS</li>
-
-	</ul>
-
-
-
+  <p class="navbar-text">&copy; Online School Notice Board</p>
 
 </div>
 </nav>

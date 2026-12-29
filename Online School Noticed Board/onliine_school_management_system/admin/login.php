@@ -30,15 +30,9 @@ if (isset($_POST['login'])) {
 
     <!-- Bootstrap Core CSS -->
     <link href="../css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- MetisMenu CSS -->
-    <link href="../css/metisMenu.min.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link href="../css/sb-admin-2.css" rel="stylesheet">
-
-    <!-- Custom Fonts -->
-    <link href="../css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <style>
+        body { background-color: #f8f8f8; padding-top: 80px; }
+    </style>
 
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -73,10 +67,13 @@ if (isset($_POST['login'])) {
                                     <input name="login" type="submit" value="Login" class="btn btn-lg btn-success btn-block">
                                 </div>
 								
-								<div class="form-group">
+                                <div class="form-group">
                                     <label>
                                         <?php echo @$err;?>
                                     </label>
+                                </div>
+                                <div class="text-center">
+                                    <a href="../index.php">Back to Notice Board</a>
                                 </div>
 								
                                 
@@ -89,16 +86,10 @@ if (isset($_POST['login'])) {
     </div>
 
     <!-- jQuery -->
-    <script src="../css/css/jquery.min.js"></script>
+    <script src="../js/jquery_library.js"></script>
 
     <!-- Bootstrap Core JavaScript -->
-    <script src="../css/css/bootstrap.min.js"></script>
-
-    <!-- Metis Menu Plugin JavaScript -->
-    <script src="../css/css/metisMenu.min.js"></script>
-
-    <!-- Custom Theme JavaScript -->
-    <script src="../css/css/sb-admin-2.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
 
 </body>
 
