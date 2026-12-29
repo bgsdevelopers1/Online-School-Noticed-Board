@@ -4,9 +4,9 @@ session_start();
 if (isset($_POST['login'])) {
     $email = trim($_POST['email'] ?? '');
     $pass = $_POST['pass'] ?? '';
-    $row = d1_fetch_one('SELECT admin_id FROM admin WHERE user = ? AND pass = ?', [$email, $pass]);
+    $row = d1_fetch_one('SELECT admin_id, user FROM admin WHERE LOWER(user) = LOWER(?) AND pass = ?', [$email, $pass]);
     if ($row !== null) {
-        $_SESSION['admin'] = $email;
+        $_SESSION['admin'] = $row['user'];
         header('location:index.php');
         exit;
     } else {

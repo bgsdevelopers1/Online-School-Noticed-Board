@@ -8,15 +8,22 @@ if (isset($_POST['save'])) {
         $err = "<div class='alert alert-danger' style='padding:8px 12px;margin-bottom:12px;'>Please fill in both Email ID and Password.</div>";
     } else {
         $pass = md5($p);
-        $userRow = d1_fetch_one('SELECT email FROM user WHERE email = ? AND pass = ?', [$e, $pass]);
+        $userRow = d1_fetch_one('SELECT email FROM user WHERE LOWER(email) = LOWER(?) AND pass = ?', [$e, $pass]);
 
         if ($userRow !== null) {
-            $_SESSION['user'] = $e;
+            $_SESSION['user'] = $userRow['email'];
             header('location:user/');
             exit;
-        } else {
-            $err = "<div class='alert alert-danger' style='padding:8px 12px;margin-bottom:12px;'>Invalid email or password.</div>";
         }
+
+        $adminRow = d1_fetch_one('SELECT user FROM admin WHERE LOWER(user) = LOWER(?) AND pass = ?', [$e, $p]);
+        if ($adminRow !== null) {
+            $_SESSION['admin'] = $adminRow['user'];
+            header('location:admin/index.php');
+            exit;
+        }
+
+        $err = "<div class='alert alert-danger' style='padding:8px 12px;margin-bottom:12px;'>Invalid email or password.</div>";
     }
 }
 ?>
